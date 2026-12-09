@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataGuard — Transaction Validation Platform</title>
+  <meta name="description" content="Validate, clean, and process international transaction datasets with country-specific rules." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-nav">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+          <path d="M16 6L8 10v6c0 5 3.6 9.7 8 11 4.4-1.3 8-6 8-11v-6L16 6z" fill="white" opacity="0.9"/>
+          <path d="M12 16l3 3 5-5" stroke="#0A0F1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#7C3AED"/>
+              <stop offset="100%" stop-color="#4F46E5"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <h1 class="brand-name">DataGuard</h1>
+          <span class="brand-tagline">Transaction Validation Platform</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-badge" id="globalStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Ready</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Step Indicator -->
+  <nav class="step-nav" aria-label="Workflow steps">
+    <div class="step-nav-inner">
+      <div class="step active" data-step="1" id="stepNav1">
+        <div class="step-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <span>Upload</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2" id="stepNav2">
+        <div class="step-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <span>Configure</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3" id="stepNav3">
+        <div class="step-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <span>Validate</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="4" id="stepNav4">
+        <div class="step-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <span>Download</span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="main-content">
+    <div class="container">
+
+      <!-- STEP 1: Upload -->
+      <section class="step-panel active" id="panel1" aria-labelledby="step1Title">
+        <div class="panel-header">
+          <h2 id="step1Title">Upload Dataset</h2>
+          <p>Drag &amp; drop your CSV file or click to browse. Supports UTF-8 encoded files up to 200MB.</p>
+        </div>
+        <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload CSV file">
+          <div class="upload-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" fill="url(#uploadGrad)" opacity="0.15"/>
+              <path d="M32 44V20M22 30l10-10 10 10" stroke="url(#uploadGrad2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 44h24" stroke="url(#uploadGrad2)" stroke-width="2.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="uploadGrad" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+                <linearGradient id="uploadGrad2" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <p class="upload-title">Drop your CSV file here</p>
+          <p class="upload-sub">or <span class="link">browse files</span></p>
+          <p class="upload-hint">Supports: .csv — Max size: 200MB</p>
+          <input type="file" id="fileInput" accept=".csv" aria-label="Select CSV file" />
+        </div>
+
+        <div class="file-preview glass-card" id="filePreview" style="display:none">
+          <div class="file-info">
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="file-meta">
+              <span class="file-name" id="fileName">—</span>
+              <span class="file-size" id="fileSize">—</span>
+            </div>
+            <button class="btn-icon danger" id="clearFile" aria-label="Remove file">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="parse-stats" id="parseStats"></div>
+        </div>
+
+        <div class="panel-footer">
+          <button class="btn btn-primary" id="goToConfigure" disabled>
+            Continue to Configure
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Configure -->
+      <section class="step-panel" id="panel2" aria-labelledby="step2Title" hidden>
+        <div class="panel-header">
+          <h2 id="step2Title">Configure Validation Rules</h2>
+          <p>Map your columns and set country-specific validation rules.</p>
+        </div>
+
+        <div class="config-grid">
+          <!-- Column Mapping -->
+          <div class="glass-card">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              Column Mapping
+            </h3>
+            <p class="card-sub">Auto-detected from headers. Override if needed.</p>
+            <div class="mapping-grid" id="mappingGrid"></div>
+          </div>
+
+          <!-- Phone Rules -->
+          <div class="glass-card">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+              Phone Validation Rules
+            </h3>
+            <p class="card-sub">Country-specific digit length &amp; prefix rules.</p>
+            <div class="rules-table-wrap">
+              <table class="rules-table" id="phoneRulesTable">
+                <thead><tr><th>Country</th><th>Code</th><th>Digits</th><th>Prefix</th><th></th></tr></thead>
+                <tbody id="phoneRulesBody"></tbody>
+              </table>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="addPhoneRule">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Rule
+            </button>
+          </div>
+
+          <!-- Date Formats -->
+          <div class="glass-card">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Date Formats
+            </h3>
+            <p class="card-sub">Enable accepted date/time formats.</p>
+            <div class="checkbox-list" id="dateFormatList"></div>
+          </div>
+
+          <!-- Payment Modes -->
+          <div class="glass-card">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Payment Modes
+            </h3>
+            <p class="card-sub">Valid payment mode values (case-insensitive).</p>
+            <div class="tag-input-wrap">
+              <div class="tag-list" id="paymentTagList"></div>
+              <input type="text" id="newPaymentMode" class="tag-input" placeholder="Add mode & press Enter" aria-label="Add payment mode" />
+            </div>
+          </div>
+
+          <!-- Chunk Settings -->
+          <div class="glass-card">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              Output Chunking
+            </h3>
+            <p class="card-sub">Split large outputs into smaller files.</p>
+            <div class="slider-group">
+              <label for="chunkSize" class="slider-label">
+                Rows per file: <strong id="chunkSizeVal">10,000</strong>
+              </label>
+              <input type="range" id="chunkSize" min="1000" max="50000" step="1000" value="10000" class="slider" aria-label="Rows per chunk" />
+              <div class="slider-range"><span>1k</span><span>50k</span></div>
+            </div>
+          </div>
+
+          <!-- Required Fields -->
+          <div class="glass-card">
+            <h3 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Required Fields
+            </h3>
+            <p class="card-sub">Mark columns that must not be empty.</p>
+            <div class="checkbox-list" id="requiredFieldsList"></div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button class="btn btn-ghost" id="backToUpload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <button class="btn btn-primary" id="startValidation">
+            Start Validation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Validate -->
+      <section class="step-panel" id="panel3" aria-labelledby="step3Title" hidden>
+        <div class="panel-header">
+          <h2 id="step3Title">Validation Results</h2>
+          <p>Review errors and warnings before downloading the cleaned dataset.</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row" id="statsRow">
+          <div class="stat-card valid">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="stat-body"><span class="stat-value" id="statValid">0</span><span class="stat-label">Valid Rows</span></div>
+          </div>
+          <div class="stat-card error">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <div class="stat-body"><span class="stat-value" id="statErrors">0</span><span class="stat-label">Errors</span></div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="stat-body"><span class="stat-value" id="statWarnings">0</span><span class="stat-label">Warnings</span></div>
+          </div>
+          <div class="stat-card info">
+            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8"/><line x1="12" y1="12" x2="12" y2="16"/></svg></div>
+            <div class="stat-body"><span class="stat-value" id="statTotal">0</span><span class="stat-label">Total Rows</span></div>
+          </div>
+        </div>
+
+        <!-- Progress bar (shown during validation) -->
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-header">
+            <span id="progressLabel">Processing…</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- Error table -->
+        <div class="glass-card table-card" id="errorTableCard" style="display:none">
+          <div class="table-toolbar">
+            <h3>Error Report</h3>
+            <div class="table-filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="error">Errors</button>
+              <button class="filter-btn" data-filter="warning">Warnings</button>
+            </div>
+            <input type="search" id="errorSearch" class="search-input" placeholder="Search errors…" aria-label="Search error table" />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="errorTable">
+              <thead><tr><th>Row</th><th>Column</th><th>Value</th><th>Issue</th><th>Severity</th></tr></thead>
+              <tbody id="errorTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="tableCount">0 issues</span>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+
+        <div class="panel-footer" id="validateFooter" style="display:none">
+          <button class="btn btn-ghost" id="backToConfigure">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <button class="btn btn-primary" id="goToDownload">
+            Proceed to Download
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Download -->
+      <section class="step-panel" id="panel4" aria-labelledby="step4Title" hidden>
+        <div class="panel-header">
+          <h2 id="step4Title">Download Results</h2>
+          <p>Your validated dataset is ready. Choose what to download below.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card glass-card">
+            <div class="download-icon valid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Cleaned Dataset</h3>
+            <p>Valid rows only, split into chunks if large.</p>
+            <div class="chunk-info" id="chunkInfo"></div>
+            <button class="btn btn-primary" id="downloadCleaned">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Cleaned CSV
+            </button>
+          </div>
+
+          <div class="download-card glass-card">
+            <div class="download-icon error">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3>Error Report</h3>
+            <p>All flagged rows with error details and row numbers.</p>
+            <button class="btn btn-outline" id="downloadErrors" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Error Report
+            </button>
+          </div>
+
+          <div class="download-card glass-card">
+            <div class="download-icon info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+            </div>
+            <h3>Full Dataset</h3>
+            <p>All rows with an added <code>_validation_status</code> column.</p>
+            <button class="btn btn-outline" id="downloadFull">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Full CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="summary-box glass-card" id="summaryBox">
+          <h3>Validation Summary</h3>
+          <div class="summary-grid" id="summaryGrid"></div>
+        </div>
+
+        <div class="panel-footer">
+          <button class="btn btn-ghost" id="startOver">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+            Process Another File
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>DataGuard &mdash; All processing happens locally in your browser. No data is uploaded to any server.</p>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
